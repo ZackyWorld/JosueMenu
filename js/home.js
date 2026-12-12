@@ -25,12 +25,17 @@
       // Fallback when opened locally via file://
     }
     const base = remote || window.DEFAULT_MENU_DATA;
-    // If the admin saved a local preview draft in this same browser, honor it seamlessly
+    // If the admin saved a local preview draft in this same browser, merge it while preserving fullImage & latest contact defaults
     try {
       const localRaw = localStorage.getItem(LOCAL_OVERRIDE_KEY);
       if (localRaw) {
         const localObj = JSON.parse(localRaw);
         if (localObj && Array.isArray(localObj.drinks) && localObj.drinks.length) {
+          const baseById = Object.fromEntries((base.drinks || []).map((d) => [d.id, d]));
+          localObj.drinks = localObj.drinks.map((d) => ({
+            ...d,
+            fullImage: d.fullImage || baseById[d.id]?.fullImage || (d.image ? `assets/img/full/${d.id}.jpg` : ''),
+          }));
           return localObj;
         }
       }
@@ -326,8 +331,11 @@
     const d = menuData.drinks.find((x) => x.id === drinkId);
     if (!d || (!d.fullImage && !d.image)) return;
     const curr = menuData.brand?.currency ?? 'L.';
-    document.getElementById('lbImg').src = d.fullImage || d.image;
-    document.getElementById('lbImg').alt = d.name;
+    const fullSrc = d.fullImage || (d.image ? `assets/img/full/${d.id}.jpg` : '');
+    const imgEl = document.getElementById('lbImg');
+    imgEl.onerror = () => { imgEl.onerror = null; imgEl.src = d.image; };
+    imgEl.src = fullSrc || d.image;
+    imgEl.alt = d.name;
     document.getElementById('lbTitle').textContent = d.name;
     document.getElementById('lbPrice').innerHTML = formatPrice(curr, d.price);
     document.getElementById('lbIng').textContent = d.ingredients;
