@@ -1,0 +1,530 @@
+/* ==========================================================================
+   CARTA DE TRAGOS — EXACT 2-PAGE 1200x1700 PRINT / PDF STYLESHEET
+   Matches Menu_Final/Carta_De_Tragos_Completa.pdf pixel-for-pixel
+   ========================================================================== */
+
+.pdf-print-root {
+  display: none;
+}
+
+.pdf-preview-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+.carta-page {
+  position: relative;
+  width: 1200px;
+  height: 1700px;
+  overflow: hidden;
+  background-color: #111317;
+  background-size: cover;
+  background-position: center;
+  color: #ffffff;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  display: flex;
+  flex-direction: column;
+  padding: 40px 46px 32px;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  text-align: left;
+}
+
+.carta-page.carta-page-1 {
+  background-image:
+    radial-gradient(ellipse at 50% 48%, rgba(12, 14, 18, 0.24) 0%, rgba(10, 11, 14, 0.62) 100%),
+    url('../assets/img/bg-page1.jpg');
+}
+
+.carta-page.carta-page-2 {
+  background-image:
+    radial-gradient(ellipse at 50% 48%, rgba(12, 14, 18, 0.28) 0%, rgba(10, 11, 14, 0.66) 100%),
+    url('../assets/img/bg-page2.jpg');
+}
+
+.carta-inner {
+  position: relative;
+  z-index: 3;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Page 1 Masthead */
+.carta-masthead-p1 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 162px;
+  margin-bottom: 14px;
+}
+.carta-masthead-left {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding-top: 12px;
+}
+.carta-tragos-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.carta-glitch-title {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: 38px;
+  line-height: 1;
+  letter-spacing: 0.26em;
+  color: #ffffff;
+  text-shadow:
+    -2.5px 0 0 rgba(0, 229, 255, 0.92),
+    2.5px 0 0 rgba(255, 30, 60, 0.92),
+    0 0 18px rgba(255, 255, 255, 0.24);
+}
+.carta-masthead-sub {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11.8px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: #e2e8f0;
+  text-transform: uppercase;
+}
+.carta-masthead-rule {
+  width: 310px;
+  height: 2px;
+  background: linear-gradient(90deg, #ff1e3c 0%, #b51773 55%, transparent 100%);
+  box-shadow: 0 0 10px rgba(255, 30, 60, 0.65);
+  margin-top: 2px;
+}
+.carta-neon-frame {
+  position: relative;
+  width: 274px;
+  height: 150px;
+  flex-shrink: 0;
+}
+.carta-neon-frame svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.carta-neon-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 18px 32px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: 32px;
+  line-height: 1.02;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+  text-transform: uppercase;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.75);
+}
+
+/* Page 2 Running Header */
+.carta-masthead-p2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 54px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+.carta-p2-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.carta-p2-left .carta-glitch-title {
+  font-size: 24px;
+  letter-spacing: 0.22em;
+}
+.carta-p2-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ff1e3c;
+  box-shadow: 0 0 8px #ff1e3c;
+}
+.carta-p2-sub {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: #d4d8e0;
+  text-transform: uppercase;
+}
+.carta-p2-pill {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #ffffff;
+  padding: 6px 16px;
+  border-radius: 8px;
+  border: 1.8px solid #ff1e3c;
+  background: rgba(255, 30, 60, 0.12);
+  box-shadow: 0 0 14px rgba(255, 30, 60, 0.42), inset 0 0 10px rgba(255, 30, 60, 0.18);
+}
+
+/* Section Headers */
+.carta-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.carta-sec-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.carta-sec-bar {
+  width: 4.5px;
+  height: 18px;
+  border-radius: 99px;
+  background: #ff1e3c;
+  box-shadow: 0 0 12px rgba(255, 30, 60, 0.85);
+  flex-shrink: 0;
+}
+.carta-sec-title {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: 0.15em;
+  color: #ffffff;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.carta-sec-line {
+  flex: 1;
+  height: 1.5px;
+  background: linear-gradient(90deg, rgba(255, 30, 60, 0.55) 0%, rgba(255, 255, 255, 0.10) 65%, transparent 100%);
+}
+
+/* Page 1: 2x2 Hero Signature Cards */
+.carta-hero-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px 16px;
+}
+.carta-hero-card {
+  display: grid;
+  grid-template-columns: 168px 1fr;
+  height: 168px;
+  border-radius: 13px;
+  overflow: hidden;
+  background: rgba(28, 21, 27, 0.94);
+  border: 1px solid rgba(255, 30, 60, 0.42);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.55), 0 0 18px rgba(255, 30, 60, 0.12);
+}
+.carta-hero-photo {
+  position: relative;
+  width: 168px;
+  height: 168px;
+  overflow: hidden;
+  background: #0a0b0f;
+}
+.carta-hero-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.carta-hero-photo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 45%, transparent 45%, rgba(10, 11, 14, 0.55) 100%);
+}
+.carta-hero-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to left, #1c151b 0%, rgba(28, 21, 27, 0.55) 16%, transparent 42%);
+}
+.carta-hero-body {
+  padding: 16px 18px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 9px;
+  min-width: 0;
+}
+.carta-hero-title {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 15.5px;
+  line-height: 1.15;
+  letter-spacing: 0.05em;
+  color: #ffffff;
+  text-transform: uppercase;
+}
+.carta-hero-div {
+  width: 40px;
+  height: 2px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #ff1e3c, #b51773);
+  opacity: 0.85;
+}
+.carta-hero-ing {
+  font-size: 11.8px;
+  line-height: 1.45;
+  color: #d6dae3;
+}
+
+/* Interleaved Text Strips */
+.carta-strip {
+  border-radius: 13px;
+  background: rgba(16, 18, 24, 0.90);
+  border: 1px solid rgba(255, 30, 60, 0.28);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45), inset 0 0 24px rgba(255, 30, 60, 0.04);
+  padding: 14px 20px;
+  display: grid;
+  gap: 13px 28px;
+}
+.carta-strip.cols-2 { grid-template-columns: repeat(2, 1fr); }
+.carta-strip.cols-3 { grid-template-columns: repeat(3, 1fr); gap: 12px 24px; }
+.carta-text-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.carta-text-top {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.carta-text-name {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.carta-diamond {
+  color: #ff1e3c;
+  font-size: 9px;
+  text-shadow: 0 0 8px rgba(255, 30, 60, 0.9);
+}
+.carta-dots {
+  flex: 1;
+  border-bottom: 1px dotted rgba(255, 255, 255, 0.22);
+  transform: translateY(-3px);
+  min-width: 14px;
+}
+.carta-text-ing {
+  font-size: 11px;
+  line-height: 1.4;
+  color: #d6dae3;
+  padding-left: 15px;
+}
+
+/* Photo Grids */
+.carta-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.carta-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.carta-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 13px;
+  overflow: hidden;
+  background: rgba(21, 24, 31, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.50);
+}
+.carta-card-photo {
+  position: relative;
+  width: 100%;
+  height: 214px;
+  overflow: hidden;
+  background: #0a0b0f;
+}
+.carta-card.compact .carta-card-photo { height: 186px; }
+.carta-card-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.carta-card-photo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 42%, transparent 46%, rgba(10, 11, 14, 0.52) 100%);
+}
+.carta-card-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, #15181f 0%, rgba(21, 24, 31, 0.62) 20%, transparent 50%);
+}
+.carta-card-body {
+  padding: 11px 14px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+.carta-card.compact .carta-card-body { padding: 10px 12px 12px; gap: 5px; }
+.carta-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.carta-card-title {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 13.2px;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  text-transform: uppercase;
+}
+.carta-card.compact .carta-card-title { font-size: 12px; letter-spacing: 0.03em; }
+.carta-card-ing {
+  font-size: 11.2px;
+  line-height: 1.42;
+  color: #d6dae3;
+}
+.carta-card.compact .carta-card-ing { font-size: 10.5px; line-height: 1.38; }
+
+.carta-price {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 14.8px;
+  line-height: 1.05;
+  color: #ffd166;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
+  text-shadow: 0 0 12px rgba(255, 209, 102, 0.28);
+}
+.carta-price.hero { font-size: 17.5px; }
+.carta-card.compact .carta-price { font-size: 13.6px; }
+.carta-price.text { font-size: 14.2px; }
+.carta-price .curr { font-size: 0.78em; opacity: 0.88; margin-right: 2px; }
+
+/* Page 2 Bottom Showcase Panel */
+.carta-showcase-panel {
+  border-radius: 15px;
+  background: rgba(16, 18, 24, 0.90);
+  border: 1px solid rgba(255, 30, 60, 0.28);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55), inset 0 0 28px rgba(255, 30, 60, 0.05);
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.carta-deco-wrap { position: relative; padding-bottom: 6px; }
+.carta-deco-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; }
+.carta-deco-thumb {
+  position: relative;
+  height: 198px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+}
+.carta-deco-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.carta-deco-thumb::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(135deg, rgba(255, 30, 60, 0.12) 0%, transparent 50%, rgba(181, 23, 115, 0.15) 100%),
+    radial-gradient(ellipse at center, transparent 52%, rgba(8, 9, 12, 0.46) 100%);
+}
+.carta-deco-pill {
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #101218;
+  border: 1px solid rgba(255, 30, 60, 0.48);
+  color: #f1f5f9;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 9.2px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 4px 16px;
+  border-radius: 99px;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.75);
+}
+
+/* Footers */
+.carta-footer {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #9ca3af;
+  text-transform: uppercase;
+  position: relative;
+}
+.carta-footer strong { color: #ffffff; }
+.carta-martini-duo {
+  position: absolute;
+  right: -6px;
+  bottom: 22px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Exact 2-Page Full-Bleed Print Media Rules */
+@page {
+  size: 1200px 1700px;
+  margin: 0;
+}
+@media print {
+  html, body {
+    background: #111317 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 1200px !important;
+    overflow: visible !important;
+  }
+  body > *:not(#pdfPrintRoot) {
+    display: none !important;
+  }
+  #pdfPrintRoot {
+    display: block !important;
+    width: 1200px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .carta-page {
+    width: 1200px !important;
+    height: 1700px !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    page-break-after: always;
+    break-after: page;
+  }
+  .carta-page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}
