@@ -825,8 +825,8 @@ body {
   position: relative;
   overflow: hidden;
   background-image:
-    radial-gradient(ellipse at 14% 82%, rgba(37, 211, 102, 0.08), transparent 46%),
-    radial-gradient(ellipse at 86% 18%, rgba(181, 23, 115, 0.12), transparent 52%);
+    radial-gradient(ellipse at 14% 82%, rgba(255, 30, 60, 0.10), transparent 48%),
+    radial-gradient(ellipse at 86% 18%, rgba(181, 23, 115, 0.13), transparent 52%);
 }
 .contact-grid {
   display: grid;
@@ -867,15 +867,21 @@ body {
 .social-card:hover { transform: translateY(-2px); }
 .social-card:active { transform: scale(0.985); }
 
-.wa-card { border-color: rgba(37, 211, 102, 0.30); }
-.wa-card:hover {
-  border-color: rgba(37, 211, 102, 0.72);
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.52), 0 0 24px rgba(37, 211, 102, 0.14);
+.wa-card {
+  background: linear-gradient(135deg, rgba(28, 20, 27, 0.94) 0%, rgba(22, 25, 33, 0.94) 100%);
+  border-color: rgba(255, 30, 60, 0.34);
 }
-.ig-card { border-color: rgba(217, 70, 239, 0.28); }
+.wa-card:hover {
+  border-color: rgba(255, 30, 60, 0.72);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.52), 0 0 24px rgba(255, 30, 60, 0.18);
+}
+.ig-card {
+  background: linear-gradient(135deg, rgba(26, 20, 30, 0.94) 0%, rgba(22, 25, 33, 0.94) 100%);
+  border-color: rgba(181, 23, 115, 0.36);
+}
 .ig-card:hover {
   border-color: rgba(236, 72, 153, 0.72);
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.52), 0 0 24px rgba(181, 23, 115, 0.20);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.52), 0 0 24px rgba(181, 23, 115, 0.22);
 }
 
 .social-icon {
@@ -885,21 +891,25 @@ body {
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
+  transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out), border-color 180ms var(--ease-out);
 }
 .wa-icon {
-  background: rgba(37, 211, 102, 0.14);
-  border: 1px solid rgba(37, 211, 102, 0.38);
-  color: #25d366;
+  background: rgba(255, 30, 60, 0.14);
+  border: 1px solid rgba(255, 30, 60, 0.42);
+  color: #ff4d6d;
 }
-.wa-card:hover .wa-icon { background: #25d366; color: #052110; }
+.wa-card:hover .wa-icon {
+  background: linear-gradient(135deg, #ff1e3c 0%, #b51773 100%);
+  border-color: transparent;
+  color: #ffffff;
+}
 .ig-icon {
-  background: rgba(236, 72, 153, 0.14);
-  border: 1px solid rgba(236, 72, 153, 0.38);
+  background: rgba(181, 23, 115, 0.18);
+  border: 1px solid rgba(236, 72, 153, 0.40);
   color: #f472b6;
 }
 .ig-card:hover .ig-icon {
-  background: linear-gradient(135deg, #f59e0b 0%, #ec4899 50%, #9333ea 100%);
+  background: linear-gradient(135deg, #ff1e3c 0%, #b51773 100%);
   border-color: transparent;
   color: #ffffff;
 }
@@ -918,7 +928,7 @@ body {
   text-transform: uppercase;
   color: var(--text-muted);
 }
-.wa-card .social-label { color: #4ade80; }
+.wa-card .social-label { color: #ff5c77; }
 .ig-card .social-label { color: #f472b6; }
 .social-value {
   font-family: 'Montserrat', sans-serif;
