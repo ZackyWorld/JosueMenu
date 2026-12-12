@@ -10,12 +10,9 @@
   const EASE_DRAW = [0.645, 0.045, 0.355, 1];
 
   let menuData = null;
-  let activeCategory = 'all';
-  let searchQuery = '';
 
   const preloadedUrls = new Set();
   let revealCleanups = [];
-  let gliderAnim = null;
 
   function prefersReduced() {
     return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -247,78 +244,9 @@
     });
   }
 
-  /* ================= CATEGORY FILTER TABS + SPRING GLIDER ================= */
-  function renderFilterTabs(data) {
-    const container = document.getElementById('filterTabs');
-    const shortLabels = {
-      especiales: 'Especiales',
-      tropicales: 'Tropicales & Frozen',
-      tequila: 'Tequila',
-      ron: 'Ron',
-      barra: 'Ginebra & Barra',
-    };
-    const tabs = [{ id: 'all', label: 'Todos', count: data.drinks.length }].concat(
-      data.categories.map((c) => ({
-        id: c.id,
-        label: shortLabels[c.id] || c.label,
-        count: data.drinks.filter((d) => d.category === c.id).length,
-      }))
-    );
-
-    container.querySelectorAll('.filter-tab').forEach((el) => el.remove());
-    tabs.forEach((t) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.role = 'tab';
-      btn.className = 'filter-tab' + (t.id === activeCategory ? ' active' : '');
-      btn.dataset.cat = t.id;
-      btn.setAttribute('aria-selected', t.id === activeCategory ? 'true' : 'false');
-      btn.innerHTML = `${esc(t.label)}<span class="tab-count">${t.count}</span>`;
-      btn.addEventListener('click', () => {
-        if (activeCategory === t.id) return;
-        activeCategory = t.id;
-        updateTabGlider(true);
-        renderCatalog('tab');
-      });
-      container.appendChild(btn);
-    });
-
-    requestAnimationFrame(() => updateTabGlider(false));
-    window.addEventListener('resize', () => updateTabGlider(false));
-  }
-
-  function updateTabGlider(animateSpring) {
-    const container = document.getElementById('filterTabs');
-    const glider = document.getElementById('tabGlider');
-    const activeBtn = container.querySelector(`.filter-tab[data-cat="${activeCategory}"]`);
-    container.querySelectorAll('.filter-tab').forEach((b) => {
-      const on = b.dataset.cat === activeCategory;
-      b.classList.toggle('active', on);
-      b.setAttribute('aria-selected', on ? 'true' : 'false');
-    });
-    if (!activeBtn || !glider) return;
-
-    const targetX = activeBtn.offsetLeft;
-    const targetW = activeBtn.offsetWidth;
-
-    if (animateSpring && useMotion()) {
-      stopAnim(gliderAnim);
-      gliderAnim = M.animate(
-        glider,
-        { x: targetX, width: targetW },
-        { type: 'spring', duration: 0.38, bounce: 0.14 }
-      );
-    } else {
-      stopAnim(gliderAnim);
-      glider.style.width = `${targetW}px`;
-      glider.style.transform = `translateX(${targetX}px)`;
-    }
-  }
-
   /* ================= SCROLL CHOREOGRAPHY ("QUE EL MENÚ VAYA APARECIENDO") ================= */
   // Non-uniform wave gaps (shrinking increments so groups read as a fluid wave, never a metronome)
   const WAVE_DELAYS = [0, 0.055, 0.098, 0.132, 0.16, 0.182];
-  const TAB_DELAYS = [0, 0.028, 0.052, 0.072, 0.088];
 
   function waveDelay(index, palette = WAVE_DELAYS) {
     return palette[Math.min(index, palette.length - 1)];
@@ -374,7 +302,7 @@
     });
   }
 
-  function observeMenuReveals(mode = 'scroll') {
+  function observeMenuReveals() {
     clearRevealObservers();
     const catalog = document.getElementById('menuCatalog');
     if (!catalog) return;
@@ -383,38 +311,8 @@
     const cards = Array.from(catalog.querySelectorAll('.drink-card'));
     const strips = Array.from(catalog.querySelectorAll('.text-strip'));
 
-    // Live search typing or reduced motion: appear immediately with zero stagger delay
-    if (mode === 'instant' || !useMotion()) {
+    if (!useMotion()) {
       [...heads, ...cards, ...strips].forEach((el) => el.removeAttribute('data-motion'));
-      return;
-    }
-
-    // Tab switch: snappy wave for on-screen items, scroll reveal for anything below the fold
-    if (mode === 'tab') {
-      heads.forEach((h) => revealCatHead(h, true));
-      let visIdx = 0;
-      cards.forEach((card) => {
-        const rect = card.getBoundingClientRect();
-        if (rect.top < window.innerHeight + 60) {
-          revealCardElement(card, waveDelay(visIdx++, TAB_DELAYS), true);
-        } else {
-          const stop = M.inView(card, () => {
-            revealCardElement(card, 0, false);
-          }, { margin: '0px 0px -48px 0px' });
-          revealCleanups.push(stop);
-        }
-      });
-      strips.forEach((strip) => {
-        const rect = strip.getBoundingClientRect();
-        if (rect.top < window.innerHeight + 60) {
-          revealCardElement(strip, waveDelay(Math.min(visIdx, 3), TAB_DELAYS), true);
-        } else {
-          const stop = M.inView(strip, () => {
-            revealCardElement(strip, 0, false);
-          }, { margin: '0px 0px -48px 0px' });
-          revealCleanups.push(stop);
-        }
-      });
       return;
     }
 
@@ -506,25 +404,15 @@
       </svg>
     </span>`;
 
-  function renderCatalog(revealMode = 'scroll') {
+  function renderCatalog() {
     const wrap = document.getElementById('menuCatalog');
-    const empty = document.getElementById('emptyState');
     const curr = menuData.brand?.currency ?? 'L.';
-    const q = searchQuery.trim().toLowerCase();
-
-    const cats = menuData.categories.filter((c) => activeCategory === 'all' || c.id === activeCategory);
-    let totalMatches = 0;
     const htmlParts = [];
-    const pendingAttr = revealMode === 'instant' || !useMotion() ? '' : ' data-motion="pending"';
+    const pendingAttr = !useMotion() ? '' : ' data-motion="pending"';
 
-    cats.forEach((cat) => {
-      const items = menuData.drinks.filter((d) => {
-        if (d.category !== cat.id) return false;
-        if (!q) return true;
-        return d.name.toLowerCase().includes(q) || d.ingredients.toLowerCase().includes(q);
-      });
+    menuData.categories.forEach((cat) => {
+      const items = menuData.drinks.filter((d) => d.category === cat.id);
       if (!items.length) return;
-      totalMatches += items.length;
 
       const photoItems = items.filter((d) => d.image && d.display === 'photo');
       const textItems = items.filter((d) => !d.image || d.display !== 'photo');
@@ -586,7 +474,6 @@
     });
 
     wrap.innerHTML = htmlParts.join('');
-    empty.hidden = totalMatches > 0;
 
     wrap.querySelectorAll('.drink-card').forEach((card) => {
       const drink = menuData.drinks.find((x) => x.id === card.dataset.drinkId);
@@ -606,7 +493,7 @@
       });
     });
 
-    observeMenuReveals(revealMode);
+    observeMenuReveals();
   }
 
   /* ================= ATMOSPHERE GALLERY (CLICKABLE WITH FLIP MORPH) ================= */
@@ -1238,30 +1125,6 @@
     }
   });
 
-  /* ================= SEARCH & FILTERS ================= */
-  const searchInput = document.getElementById('menuSearch');
-  const searchClear = document.getElementById('searchClear');
-  searchInput.addEventListener('input', () => {
-    searchQuery = searchInput.value;
-    searchClear.hidden = !searchQuery;
-    renderCatalog('instant');
-  });
-  searchClear.addEventListener('click', () => {
-    searchQuery = '';
-    searchInput.value = '';
-    searchClear.hidden = true;
-    searchInput.focus();
-    renderCatalog('tab');
-  });
-  document.getElementById('resetFiltersBtn').addEventListener('click', () => {
-    activeCategory = 'all';
-    searchQuery = '';
-    searchInput.value = '';
-    searchClear.hidden = true;
-    updateTabGlider(true);
-    renderCatalog('tab');
-  });
-
   /* ================= CUSTOM STYLED SELECT LIST (MOTIVO) ================= */
   const topicSelect = document.getElementById('topicSelect');
   const topicTrigger = document.getElementById('topicTrigger');
@@ -1370,8 +1233,7 @@
   loadMenuData().then((data) => {
     menuData = data;
     renderHeroStage(menuData);
-    renderFilterTabs(menuData);
-    renderCatalog('scroll');
+    renderCatalog();
     renderDecoMosaic(menuData);
     renderContact(menuData);
     initLightboxGestures();

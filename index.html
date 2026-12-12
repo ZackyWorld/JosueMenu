@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/home.css?v=7" />
+  <link rel="stylesheet" href="css/home.css?v=8" />
   <script>
     if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       document.documentElement.classList.add('motion-ready');
@@ -175,32 +175,11 @@
       <div class="section-wrap">
         <div class="menu-intro">
           <h2 class="section-heading">Nuestra Carta</h2>
-          <div class="search-wrap">
-            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="11" cy="11" r="8"/>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-            </svg>
-            <input type="search" id="menuSearch" placeholder="Buscar trago o ingrediente (ej. ron, tequila, piña)..." autocomplete="off" aria-label="Buscar bebida o ingrediente" />
-            <button type="button" class="search-clear" id="searchClear" aria-label="Limpiar búsqueda" hidden>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-            </button>
-          </div>
-        </div>
-
-        <!-- Sticky Category Filter Tabs with Gliding Pill -->
-        <div class="filter-bar-wrap">
-          <div class="filter-tabs" id="filterTabs" role="tablist" aria-label="Categorías de bebidas">
-            <span class="tab-glider" id="tabGlider" aria-hidden="true"></span>
-          </div>
+          <p class="menu-intro-sub">Toca cualquier bebida con fotografía para verla en tamaño completo</p>
         </div>
 
         <!-- Dynamic Categorized Drinks Container -->
-        <div class="menu-catalog" id="menuCatalog" aria-live="polite"></div>
-
-        <div class="empty-state" id="emptyState" hidden>
-          <p>No encontramos tragos que coincidan con tu búsqueda.</p>
-          <button type="button" class="btn btn-secondary" id="resetFiltersBtn">Ver toda la carta</button>
-        </div>
+        <div class="menu-catalog" id="menuCatalog"></div>
       </div>
     </section>
 
@@ -374,8 +353,8 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/vendor/motion.min.js?v=7"></script>
-  <script src="data/menu-fallback.js?v=7"></script>
-  <script src="js/home.js?v=7"></script>
+  <script src="js/vendor/motion.min.js?v=8"></script>
+  <script src="data/menu-fallback.js?v=8"></script>
+  <script src="js/home.js?v=8"></script>
 </body>
 </html>
