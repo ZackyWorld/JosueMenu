@@ -172,11 +172,87 @@
     return active;
   }
 
+  /* ================= CUSTOM SELECT HELPER ================= */
+  function initCustomSelect(rootId, onChange) {
+    const root = document.getElementById(rootId);
+    if (!root) return { getValue: () => '', setValue: () => {} };
+    const trigger = root.querySelector('.cs-trigger');
+    const valEl = root.querySelector('.cs-value');
+    const menu = root.querySelector('.cs-menu');
+    const options = Array.from(menu.querySelectorAll('.cs-option'));
+
+    function setOpen(open) {
+      document.querySelectorAll('.custom-select.open').forEach((other) => {
+        if (other !== root) {
+          other.classList.remove('open');
+          const om = other.querySelector('.cs-menu');
+          const ot = other.querySelector('.cs-trigger');
+          if (om) om.hidden = true;
+          if (ot) ot.setAttribute('aria-expanded', 'false');
+        }
+      });
+      root.classList.toggle('open', open);
+      menu.hidden = !open;
+      trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
+    function setValue(val, silent = false) {
+      const opt = options.find((o) => o.dataset.value === val) || options[0];
+      if (!opt) return;
+      root.dataset.value = opt.dataset.value;
+      valEl.textContent = opt.querySelector('span').textContent;
+      options.forEach((o) => {
+        const sel = o === opt;
+        o.classList.toggle('selected', sel);
+        o.setAttribute('aria-selected', sel ? 'true' : 'false');
+      });
+      if (!silent && onChange) onChange(opt.dataset.value);
+    }
+
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setOpen(menu.hidden);
+    });
+    options.forEach((opt) => {
+      opt.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setValue(opt.dataset.value, false);
+        setOpen(false);
+        trigger.focus();
+      });
+    });
+    trigger.addEventListener('keydown', (e) => {
+      const idx = options.findIndex((o) => o.classList.contains('selected'));
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (menu.hidden) setOpen(true);
+        else setValue(options[(idx + 1) % options.length].dataset.value, false);
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (menu.hidden) setOpen(true);
+        else setValue(options[(idx - 1 + options.length) % options.length].dataset.value, false);
+      } else if (e.key === 'Escape') {
+        setOpen(false);
+      }
+    });
+    document.addEventListener('click', (e) => {
+      if (!root.contains(e.target)) setOpen(false);
+    });
+
+    return {
+      getValue: () => root.dataset.value ?? '',
+      setValue,
+    };
+  }
+
+  let catSelectCtrl = null;
+  let currSelectCtrl = null;
+
   /* ================= RENDER DRINKS EDITOR ================= */
   function renderDrinksEditor() {
     const list = document.getElementById('drinksEditorList');
     const q = document.getElementById('adminSearch').value.trim().toLowerCase();
-    const catFilter = document.getElementById('adminCatFilter').value;
+    const catFilter = catSelectCtrl ? catSelectCtrl.getValue() : 'all';
     const curr = menuData.brand?.currency ?? 'L.';
 
     const cats = menuData.categories.filter((c) => catFilter === 'all' || c.id === catFilter);
@@ -208,15 +284,25 @@
           </div>
           <input class="row-name-input" type="text" value="${esc(d.name)}" aria-label="Nombre de ${esc(d.name)}" />
           <input class="row-ing-input" type="text" value="${esc(d.ingredients)}" aria-label="Ingredientes de ${esc(d.name)}" />
-          <div class="price-input-wrap">
-            <span class="price-prefix">${esc(curr)}</span>
-            <input class="row-price-input" type="number" min="0" step="1" value="${esc(d.price)}" aria-label="Precio de ${esc(d.name)}" />
+          <div class="price-stepper">
+            <button type="button" class="step-btn minus" aria-label="Restar 5 al precio de ${esc(d.name)}" title="-5">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+            <div class="price-field-inner">
+              ${curr ? `<span class="price-prefix">${esc(curr)}</span>` : ''}
+              <input class="row-price-input" type="number" inputmode="numeric" min="0" step="1" value="${esc(d.price)}" aria-label="Precio de ${esc(d.name)}" />
+            </div>
+            <button type="button" class="step-btn plus" aria-label="Sumar 5 al precio de ${esc(d.name)}" title="+5">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
           </div>
         `;
 
         const nameIn = row.querySelector('.row-name-input');
         const ingIn = row.querySelector('.row-ing-input');
         const priceIn = row.querySelector('.row-price-input');
+        const btnMinus = row.querySelector('.step-btn.minus');
+        const btnPlus = row.querySelector('.step-btn.plus');
 
         nameIn.addEventListener('input', () => {
           d.name = nameIn.value.toUpperCase();
@@ -231,6 +317,18 @@
           d.price = Number.isFinite(num) ? num : priceIn.value;
           markDirty();
         });
+        btnMinus.addEventListener('click', () => {
+          const next = Math.max(0, (Number(priceIn.value) || 0) - 5);
+          priceIn.value = next;
+          d.price = next;
+          markDirty();
+        });
+        btnPlus.addEventListener('click', () => {
+          const next = (Number(priceIn.value) || 0) + 5;
+          priceIn.value = next;
+          d.price = next;
+          markDirty();
+        });
 
         block.appendChild(row);
       });
@@ -243,7 +341,7 @@
   function bindSettings() {
     const b = menuData.brand || (menuData.brand = {});
     const c = menuData.contact || (menuData.contact = {});
-    document.getElementById('currencySelect').value = b.currency ?? 'L.';
+    if (currSelectCtrl) currSelectCtrl.setValue(b.currency ?? 'L.', true);
     document.getElementById('setBrand').value = b.bartender || '';
     document.getElementById('setWhatsapp').value = c.whatsapp || '';
     document.getElementById('setContactName').value = c.contactName || 'Josue Daniel Reyes Sarabia';
@@ -253,7 +351,7 @@
   }
 
   function syncSettingsToData() {
-    const curr = document.getElementById('currencySelect').value;
+    const curr = currSelectCtrl ? currSelectCtrl.getValue() : 'L.';
     const nameMap = { 'L.': 'LEMPIRAS (L.)', '$': 'DÓLARES ($)', 'Q.': 'QUETZALES (Q.)', '': 'MONEDA LOCAL' };
     menuData.brand.currency = curr;
     menuData.brand.currencyName = nameMap[curr] || 'MONEDA LOCAL';
@@ -337,6 +435,12 @@
 
   async function initAdminWorkspace() {
     menuData = await loadInitialMenu();
+    catSelectCtrl = initCustomSelect('catSelect', () => renderDrinksEditor());
+    currSelectCtrl = initCustomSelect('currSelect', () => {
+      syncSettingsToData();
+      renderDrinksEditor();
+      markDirty();
+    });
     bindSettings();
     renderDrinksEditor();
 
@@ -344,12 +448,6 @@
       t.addEventListener('click', () => switchTab(t.dataset.tab));
     });
     document.getElementById('adminSearch').addEventListener('input', renderDrinksEditor);
-    document.getElementById('adminCatFilter').addEventListener('change', renderDrinksEditor);
-    document.getElementById('currencySelect').addEventListener('change', () => {
-      syncSettingsToData();
-      renderDrinksEditor();
-      markDirty();
-    });
     ['setBrand', 'setWhatsapp', 'setContactName', 'setContactRole', 'setIg', 'setIgUrl'].forEach((id) => {
       document.getElementById(id).addEventListener('input', markDirty);
     });

@@ -305,28 +305,127 @@ input:focus, select:focus, textarea:focus {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 20px;
+  margin-bottom: 22px;
+}
+.tb-control {
+  height: 42px !important;
+  min-height: 42px !important;
+  border-radius: 10px !important;
 }
 .toolbar-filters {
   display: flex;
+  align-items: center;
   gap: 10px;
   flex: 1;
   min-width: 280px;
-  max-width: 620px;
+  max-width: 640px;
 }
-.toolbar-filters input { flex: 1.4; }
-.toolbar-filters select { flex: 1; }
+.toolbar-filters input { flex: 1.35; }
+.tb-select-cat { flex: 1; min-width: 230px; }
 .toolbar-right {
   display: flex;
   align-items: center;
   gap: 10px;
+  flex-wrap: wrap;
 }
-.toolbar-right select { width: auto; }
+.tb-select-curr { width: 192px; }
 .inline-label {
   font-size: 12px;
   font-weight: 700;
   color: var(--muted);
 }
+
+/* Custom Dark Neon Select Dropdowns (Admin) */
+.custom-select {
+  position: relative;
+}
+.cs-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  background: #0d0f15;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+}
+.cs-trigger:hover {
+  border-color: rgba(255, 255, 255, 0.24);
+  background: #131620;
+}
+.custom-select.open .cs-trigger {
+  border-color: var(--red);
+  background: #131620;
+  box-shadow: 0 0 0 3px rgba(255, 30, 60, 0.16);
+}
+.cs-value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cs-chevron {
+  color: var(--muted);
+  flex-shrink: 0;
+  transition: transform 200ms var(--ease-out), color 160ms var(--ease-out);
+}
+.custom-select.open .cs-chevron {
+  transform: rotate(180deg);
+  color: var(--red);
+}
+.cs-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 80;
+  list-style: none;
+  padding: 6px;
+  border-radius: 12px;
+  background: #141822;
+  border: 1px solid rgba(255, 30, 60, 0.38);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.80);
+  transform-origin: top center;
+  animation: selectPop 180ms var(--ease-out);
+}
+@keyframes selectPop {
+  from { opacity: 0; transform: scale(0.96) translateY(-4px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.cs-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-soft);
+  cursor: pointer;
+  transition: background-color 140ms var(--ease-out), color 140ms var(--ease-out);
+}
+.cs-option:hover {
+  background: rgba(255, 30, 60, 0.14);
+  color: #ffffff;
+}
+.cs-option.selected {
+  background: rgba(255, 30, 60, 0.22);
+  color: #ffffff;
+  font-weight: 700;
+}
+.cs-check {
+  opacity: 0;
+  color: var(--red);
+  flex-shrink: 0;
+}
+.cs-option.selected .cs-check { opacity: 1; }
 
 .drinks-editor-list {
   display: flex;
@@ -360,7 +459,7 @@ input:focus, select:focus, textarea:focus {
 
 .drink-edit-row {
   display: grid;
-  grid-template-columns: 62px minmax(180px, 1.1fr) minmax(240px, 2fr) 130px;
+  grid-template-columns: 62px minmax(180px, 1.05fr) minmax(240px, 2fr) 172px;
   gap: 12px;
   align-items: center;
   padding: 12px;
@@ -386,6 +485,10 @@ input:focus, select:focus, textarea:focus {
   text-align: center;
 }
 .row-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.row-name-input,
+.row-ing-input {
+  height: 42px;
+}
 .row-name-input {
   font-family: 'Montserrat', sans-serif;
   font-weight: 700;
@@ -396,28 +499,80 @@ input:focus, select:focus, textarea:focus {
   font-size: 13px;
   color: var(--text-soft);
 }
-.price-input-wrap {
-  position: relative;
+
+/* Custom Dark Price Stepper (Zero Ugly Native White Spinners) */
+.price-stepper {
+  height: 42px;
+  display: grid;
+  grid-template-columns: 32px 1fr 32px;
+  align-items: center;
+  background: #0d0f15;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: border-color 150ms var(--ease-out), box-shadow 150ms var(--ease-out);
+}
+.price-stepper:focus-within {
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(255, 30, 60, 0.14);
+}
+.step-btn {
+  height: 100%;
+  border: none;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-soft);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color 140ms var(--ease-out), color 140ms var(--ease-out), transform 110ms var(--ease-out);
+}
+.step-btn:hover {
+  background: rgba(255, 30, 60, 0.18);
+  color: #ffffff;
+}
+.step-btn:active { transform: scale(0.90); }
+.step-btn.minus { border-right: 1px solid rgba(255, 255, 255, 0.08); }
+.step-btn.plus { border-left: 1px solid rgba(255, 255, 255, 0.08); }
+
+.price-field-inner {
   display: flex;
   align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 0 6px;
+  min-width: 0;
 }
 .price-prefix {
-  position: absolute;
-  left: 11px;
   font-family: 'Montserrat', sans-serif;
   font-weight: 800;
-  font-size: 13px;
-  color: var(--gold);
+  font-size: 12.5px;
+  color: rgba(255, 209, 102, 0.85);
   pointer-events: none;
+  flex-shrink: 0;
 }
 .row-price-input {
-  padding-left: 34px !important;
-  text-align: right;
+  width: 100% !important;
+  border: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+  text-align: center;
   font-family: 'Montserrat', sans-serif;
   font-weight: 800;
   font-size: 15px;
   color: var(--gold) !important;
   font-variant-numeric: tabular-nums;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+.row-price-input:focus {
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+.row-price-input::-webkit-outer-spin-button,
+.row-price-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
 }
 
 /* ================= SETTINGS GRID ================= */

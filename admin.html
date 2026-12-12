@@ -75,25 +75,37 @@
       <section class="tab-panel active" id="panel-drinks">
         <div class="editor-toolbar">
           <div class="toolbar-filters">
-            <input type="search" id="adminSearch" placeholder="Filtrar bebida por nombre o ingrediente..." />
-            <select id="adminCatFilter" aria-label="Filtrar por categoría">
-              <option value="all">Todas las categorías (29)</option>
-              <option value="especiales">Especiales de la Barra</option>
-              <option value="tropicales">Tropicales &amp; Frozen</option>
-              <option value="tequila">Tequila &amp; Refrescantes</option>
-              <option value="ron">Clásicos de Ron</option>
-              <option value="barra">Ginebra &amp; Clásicos de Barra</option>
-            </select>
+            <input type="search" id="adminSearch" class="tb-control" placeholder="Filtrar bebida por nombre o ingrediente..." />
+            <div class="custom-select tb-select-cat" id="catSelect" data-value="all">
+              <button type="button" class="cs-trigger tb-control" aria-haspopup="listbox" aria-expanded="false">
+                <span class="cs-value">Todas las categorías (29)</span>
+                <svg class="cs-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <ul class="cs-menu" role="listbox" hidden>
+                <li class="cs-option selected" role="option" aria-selected="true" data-value="all"><span>Todas las categorías (29)</span><svg class="cs-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></li>
+                <li class="cs-option" role="option" aria-selected="false" data-value="especiales"><span>Especiales de la Barra</span><svg class="cs-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></li>
+                <li class="cs-option" role="option" aria-selected="false" data-value="tropicales"><span>Tropicales &amp; Frozen</span><svg class="cs-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></li>
+                <li class="cs-option" role="option" aria-selected="false" data-value="tequila"><span>Tequila &amp; Refrescantes</span><svg class="cs-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></li>
+                <li class="cs-option" role="option" aria-selected="false" data-value="ron"><span>Clásicos de Ron</span><svg class="cs-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></li>
+                <li class="cs-option" role="option" aria-selected="false" data-value="barra"><span>Ginebra &amp; Clásicos de Barra</span><svg class="cs-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></li>
+              </ul>
+            </div>
           </div>
           <div class="toolbar-right">
-            <label class="inline-label" for="currencySelect">Moneda:</label>
-            <select id="currencySelect">
-              <option value="L.">L. (Lempiras)</option>
-              <option value="$">$ (Dólares / Pesos)</option>
-              <option value="Q.">Q. (Quetzales)</option>
-              <option value="">Sin símbolo</option>
-            </select>
-            <a href="index.html" target="_blank" class="btn btn-ghost small">Ver Sitio Público</a>
+            <span class="inline-label">Moneda:</span>
+            <div class="custom-select tb-select-curr" id="currSelect" data-value="L.">
+              <button type="button" class="cs-trigger tb-control" aria-haspopup="listbox" aria-expanded="false">
+                <span class="cs-value">L. (Lempiras)</span>
+                <svg class="cs-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <ul class="cs-menu" role="listbox" hidden>
+                <li class="cs-option selected" role="option" aria-selected="true" data-value="L."><span>L. (Lempiras)</span><svg class="cs-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></li>
+                <li class="cs-option" role="option" aria-selected="false" data-value="$"><span>$ (Dólares / Pesos)</span><svg class="cs-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></li>
+                <li class="cs-option" role="option" aria-selected="false" data-value="Q."><span>Q. (Quetzales)</span><svg class="cs-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></li>
+                <li class="cs-option" role="option" aria-selected="false" data-value=""><span>Sin símbolo</span><svg class="cs-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></li>
+              </ul>
+            </div>
+            <a href="index.html" target="_blank" class="btn btn-ghost tb-control">Ver Sitio Público</a>
           </div>
         </div>
 
