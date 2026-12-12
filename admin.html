@@ -55,8 +55,7 @@
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             <span>Exportar Menú PDF</span>
           </button>
-          <button type="button" class="btn btn-secondary" id="btnSaveLocal">Guardar Local</button>
-          <button type="button" class="btn btn-primary" id="btnPublishGithub">Publicar en GitHub</button>
+          <button type="button" class="btn btn-primary" id="btnSaveLocal">Guardar Cambios</button>
           <button type="button" class="btn btn-icon" id="btnLogout" title="Cerrar sesión" aria-label="Cerrar sesión">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
           </button>
@@ -68,7 +67,7 @@
       <!-- Navigation Tabs -->
       <div class="admin-tabs" role="tablist">
         <button type="button" class="atab active" data-tab="drinks" role="tab" aria-selected="true">Precios y Carta (29)</button>
-        <button type="button" class="atab" data-tab="settings" role="tab" aria-selected="false">Contacto y Publicación GitHub</button>
+        <button type="button" class="atab" data-tab="settings" role="tab" aria-selected="false">Contacto y Respaldo</button>
         <button type="button" class="atab" data-tab="pdf" role="tab" aria-selected="false">Vista Previa Carta PDF (2 Páginas)</button>
       </div>
 
@@ -101,69 +100,47 @@
         <div class="drinks-editor-list" id="drinksEditorList"></div>
       </section>
 
-      <!-- TAB 2: CONTACT & GITHUB SYNC -->
+      <!-- TAB 2: CONTACT & BACKUP -->
       <section class="tab-panel" id="panel-settings">
         <div class="settings-grid">
           <div class="settings-card">
             <h2>Datos de Contacto (Página Pública)</h2>
-            <p class="card-desc">Los cambios que guardes aquí se reflejan en la sección Contacto del Home.</p>
+            <p class="card-desc">Los cambios que guardes aquí se reflejan en las tarjetas de WhatsApp e Instagram del Home.</p>
             <div class="field">
               <label for="setBrand">Nombre del Bar / Marca</label>
               <input id="setBrand" type="text" />
             </div>
             <div class="field">
               <label for="setWhatsapp">Número de WhatsApp (con código de país, sin + ni espacios)</label>
-              <input id="setWhatsapp" type="text" placeholder="Ej. 50499887766" />
+              <input id="setWhatsapp" type="text" placeholder="Ej. 50496109627" />
             </div>
             <div class="field">
               <label for="setPhone">Teléfono visible</label>
-              <input id="setPhone" type="text" placeholder="Ej. +504 9988-7766" />
+              <input id="setPhone" type="text" placeholder="Ej. +504 9610-9627" />
             </div>
             <div class="field">
-              <label for="setIg">Instagram</label>
-              <input id="setIg" type="text" placeholder="Ej. @josuebar" />
+              <label for="setIg">Usuario de Instagram</label>
+              <input id="setIg" type="text" placeholder="Ej. @jreyessa" />
             </div>
             <div class="field">
-              <label for="setHours">Horario</label>
-              <input id="setHours" type="text" />
-            </div>
-            <div class="field">
-              <label for="setLocation">Ubicación / Servicio</label>
-              <input id="setLocation" type="text" />
+              <label for="setIgUrl">Enlace completo de Instagram</label>
+              <input id="setIgUrl" type="text" placeholder="https://www.instagram.com/..." />
             </div>
           </div>
 
           <div class="settings-card">
-            <h2>Publicación Gratis en GitHub Pages</h2>
+            <h2>Respaldo y Exportación</h2>
             <p class="card-desc">
-              GitHub Pages es 100% estático y gratis. Para que tus cambios de precio se publiquen en vivo para todos los clientes con un clic, ingresa una sola vez tu <strong>Fine-Grained Personal Access Token</strong> de GitHub con permiso <code>Contents: Read and write</code> en el repo <code>ZackyWorld/JosueMenu</code>. El token se guarda únicamente en tu navegador.
+              Guarda tus cambios localmente para actualizar tu vista previa y exportar el PDF de 2 páginas al instante, o descarga el archivo <code>menu.json</code> para respaldarlo o subirlo al repositorio.
             </p>
-            <div class="field">
-              <label for="ghOwner">Usuario / Organización GitHub</label>
-              <input id="ghOwner" type="text" value="ZackyWorld" />
-            </div>
-            <div class="field">
-              <label for="ghRepo">Repositorio</label>
-              <input id="ghRepo" type="text" value="JosueMenu" />
-            </div>
-            <div class="field">
-              <label for="ghBranch">Rama</label>
-              <input id="ghBranch" type="text" value="main" />
-            </div>
-            <div class="field">
-              <label for="ghToken">GitHub Personal Access Token (se guarda solo en este dispositivo)</label>
-              <input id="ghToken" type="password" placeholder="github_pat_..." autocomplete="off" />
-            </div>
             <div class="settings-actions">
-              <button type="button" class="btn btn-secondary" id="btnSaveGhCfg">Guardar Config GitHub</button>
-              <button type="button" class="btn btn-primary" id="btnPublishGithub2">Publicar menu.json Ahora</button>
-            </div>
-
-            <div class="divider"></div>
-            <h3>Respaldo Manual</h3>
-            <p class="card-desc">También puedes descargar el archivo <code>data/menu.json</code> actualizado para subirlo manualmente, o restaurar los precios originales.</p>
-            <div class="settings-actions">
+              <button type="button" class="btn btn-primary" id="btnSaveLocal2">Guardar Cambios</button>
               <button type="button" class="btn btn-ghost" id="btnDownloadJson">Descargar menu.json</button>
+            </div>
+            <div class="divider"></div>
+            <h3>Restaurar Carta Original</h3>
+            <p class="card-desc">Vuelve todos los precios, nombres e ingredientes a los valores iniciales de la carta.</p>
+            <div class="settings-actions">
               <button type="button" class="btn btn-danger-ghost" id="btnResetDefaults">Restaurar Originales</button>
             </div>
           </div>

@@ -9,7 +9,6 @@
   const EXPECTED_PASS_HASH = '125fbc16e8d5f05c2e2c2f5951f4b999958f6ebd7e88f392c8a5e98f44dcee45';
   const SESSION_KEY = 'josuemenu_admin_auth_v1';
   const DRAFT_KEY = 'josuemenu_live_draft_v1';
-  const GH_CFG_KEY = 'josuemenu_gh_cfg_v1';
 
   let menuData = null;
   let originalData = null;
@@ -240,7 +239,7 @@
     });
   }
 
-  /* ================= SETTINGS & GITHUB CONFIG ================= */
+  /* ================= SETTINGS ================= */
   function bindSettings() {
     const b = menuData.brand || (menuData.brand = {});
     const c = menuData.contact || (menuData.contact = {});
@@ -249,16 +248,7 @@
     document.getElementById('setWhatsapp').value = c.whatsapp || '';
     document.getElementById('setPhone').value = c.phoneDisplay || '';
     document.getElementById('setIg').value = c.instagram || '';
-    document.getElementById('setHours').value = c.hours || '';
-    document.getElementById('setLocation').value = c.location || '';
-
-    try {
-      const gh = JSON.parse(localStorage.getItem(GH_CFG_KEY) || '{}');
-      if (gh.owner) document.getElementById('ghOwner').value = gh.owner;
-      if (gh.repo) document.getElementById('ghRepo').value = gh.repo;
-      if (gh.branch) document.getElementById('ghBranch').value = gh.branch;
-      if (gh.token) document.getElementById('ghToken').value = gh.token;
-    } catch {}
+    document.getElementById('setIgUrl').value = c.instagramUrl || '';
   }
 
   function syncSettingsToData() {
@@ -270,8 +260,7 @@
     menuData.contact.whatsapp = document.getElementById('setWhatsapp').value.trim();
     menuData.contact.phoneDisplay = document.getElementById('setPhone').value.trim();
     menuData.contact.instagram = document.getElementById('setIg').value.trim();
-    menuData.contact.hours = document.getElementById('setHours').value.trim();
-    menuData.contact.location = document.getElementById('setLocation').value.trim();
+    menuData.contact.instagramUrl = document.getElementById('setIgUrl').value.trim();
   }
 
   /* ================= PDF PREVIEW & 1-CLICK EXACT PDF EXPORT ================= */
@@ -311,96 +300,13 @@
     setTimeout(() => window.print(), 180);
   }
 
-  /* ================= SAVE LOCAL & GITHUB PUBLISH ================= */
+  /* ================= SAVE LOCAL & JSON BACKUP ================= */
   function saveLocalDraft() {
     syncSettingsToData();
     localStorage.setItem(DRAFT_KEY, JSON.stringify(menuData));
     isDirty = false;
-    setStatus('saved', 'Guardado en navegador');
-    showToast('Cambios guardados localmente. Listos para PDF o publicar.');
-  }
-
-  function getGhConfig() {
-    return {
-      owner: document.getElementById('ghOwner').value.trim() || 'ZackyWorld',
-      repo: document.getElementById('ghRepo').value.trim() || 'JosueMenu',
-      branch: document.getElementById('ghBranch').value.trim() || 'main',
-      token: document.getElementById('ghToken').value.trim(),
-    };
-  }
-
-  function saveGhConfig() {
-    const cfg = getGhConfig();
-    localStorage.setItem(GH_CFG_KEY, JSON.stringify(cfg));
-    showToast('Configuración de GitHub guardada en este navegador.');
-  }
-
-  async function publishToGitHub() {
-    saveLocalDraft();
-    const cfg = getGhConfig();
-    if (!cfg.token) {
-      switchTab('settings');
-      document.getElementById('ghToken').focus();
-      showToast('Ingresa tu GitHub Token en "Contacto y Publicación GitHub" para publicar en vivo.');
-      return;
-    }
-    localStorage.setItem(GH_CFG_KEY, JSON.stringify(cfg));
-
-    const btn1 = document.getElementById('btnPublishGithub');
-    const btn2 = document.getElementById('btnPublishGithub2');
-    btn1.disabled = true;
-    btn2.disabled = true;
-    setStatus('dirty', 'Publicando en GitHub...');
-
-    const apiBase = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/data/menu.json`;
-    const headers = {
-      Accept: 'application/vnd.github+json',
-      Authorization: `Bearer ${cfg.token}`,
-      'Content-Type': 'application/json',
-    };
-
-    try {
-      let sha = undefined;
-      const getRes = await fetch(`${apiBase}?ref=${encodeURIComponent(cfg.branch)}`, { headers });
-      if (getRes.ok) {
-        const meta = await getRes.json();
-        sha = meta.sha;
-      }
-
-      const jsonStr = JSON.stringify(menuData, null, 2) + '\n';
-      const bytes = new TextEncoder().encode(jsonStr);
-      let bin = '';
-      bytes.forEach((b) => (bin += String.fromCharCode(b)));
-      const contentB64 = btoa(bin);
-
-      const putRes = await fetch(apiBase, {
-        method: 'PUT',
-        headers,
-        body: JSON.stringify({
-          message: `Actualizar precios y menú (${new Date().toLocaleDateString('es-HN')})`,
-          content: contentB64,
-          branch: cfg.branch,
-          ...(sha ? { sha } : {}),
-        }),
-      });
-
-      if (!putRes.ok) {
-        const errData = await putRes.json().catch(() => ({}));
-        throw new Error(errData.message || `HTTP ${putRes.status}`);
-      }
-
-      // Clear local draft once synced upstream so live JSON takes over cleanly
-      localStorage.removeItem(DRAFT_KEY);
-      isDirty = false;
-      setStatus('saved', 'Publicado en GitHub');
-      showToast('Publicado en GitHub. El sitio en vivo se actualizará en ~30 segundos.');
-    } catch (err) {
-      setStatus('dirty', 'Error al publicar');
-      showToast(`Error GitHub: ${err.message}`);
-    } finally {
-      btn1.disabled = false;
-      btn2.disabled = false;
-    }
+    setStatus('saved', 'Cambios guardados');
+    showToast('Cambios guardados. Listos para ver en el sitio y exportar a PDF.');
   }
 
   function downloadMenuJson() {
@@ -442,14 +348,12 @@
       renderDrinksEditor();
       markDirty();
     });
-    ['setBrand', 'setWhatsapp', 'setPhone', 'setIg', 'setHours', 'setLocation'].forEach((id) => {
+    ['setBrand', 'setWhatsapp', 'setPhone', 'setIg', 'setIgUrl'].forEach((id) => {
       document.getElementById(id).addEventListener('input', markDirty);
     });
 
     document.getElementById('btnSaveLocal').addEventListener('click', saveLocalDraft);
-    document.getElementById('btnPublishGithub').addEventListener('click', publishToGitHub);
-    document.getElementById('btnPublishGithub2').addEventListener('click', publishToGitHub);
-    document.getElementById('btnSaveGhCfg').addEventListener('click', saveGhConfig);
+    document.getElementById('btnSaveLocal2').addEventListener('click', saveLocalDraft);
     document.getElementById('btnDownloadJson').addEventListener('click', downloadMenuJson);
     document.getElementById('btnPreviewPdf').addEventListener('click', () => switchTab('pdf'));
     document.getElementById('btnExportPdf').addEventListener('click', exportMenuPdf);

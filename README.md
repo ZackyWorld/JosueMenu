@@ -11,6 +11,7 @@ Sitio web estático y gratuito para **GitHub Pages** con carta animada de coctel
 3. Selecciona la rama **`main`** y carpeta **`/ (root)`**, y pulsa **Save**.
 4. En ~1 minuto quedará publicado en `https://zackyworld.github.io/JosueMenu/`.
 
-## Cómo guardar cambios de precio en vivo desde `admin.html`
-- **Guardar Local + Exportar PDF:** Edita precios, pulsa **Guardar Local** y **Exportar Menú PDF** para obtener inmediatamente el PDF de 2 páginas actualizado (en el diálogo de impresión selecciona *Guardar como PDF* con *Gráficos en segundo plano* activado).
-- **Publicar cambios en vivo para todos (gratis):** En la pestaña **Contacto y Publicación GitHub**, pega un Fine-Grained Personal Access Token de GitHub con permiso `Contents: Read and write` sobre `ZackyWorld/JosueMenu` (se guarda solo en tu navegador). Luego pulsa **Publicar en GitHub** y el sitio actualizará `data/menu.json` automáticamente.
+## Cómo guardar cambios y exportar la Carta PDF desde el Panel Privado
+- Edita precios, nombres, ingredientes o datos de contacto y pulsa **Guardar Cambios**.
+- Pulsa **Exportar Menú PDF** (o revisa la pestaña **Vista Previa Carta PDF**) y selecciona *Guardar como PDF* con *Gráficos en segundo plano* activado.
+- En la pestaña **Contacto y Respaldo** puedes descargar el archivo `menu.json` actualizado en cualquier momento.

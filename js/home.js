@@ -289,18 +289,29 @@
     `).join('');
   }
 
-  /* Render Direct WhatsApp Contact Card */
+  /* Render WhatsApp & Instagram Contact Cards */
   function renderContact(data) {
     const c = data.contact || {};
     const waClean = String(c.whatsapp || '50496109627').replace(/\D/g, '');
     const phoneText = c.phoneDisplay || '+504 9610-9627';
-    const card = document.getElementById('waContactCard');
-    const numEl = document.getElementById('waPhoneNumber');
-    if (card) {
-      card.href = `https://wa.me/${waClean}`;
-      card.setAttribute('aria-label', `Escribir por WhatsApp al ${phoneText}`);
+    const igHandle = c.instagram || '@jreyessa';
+    const igUrl = c.instagramUrl || 'https://www.instagram.com/jreyessa?dmpr=NDU5cjBnbGVvcnpx';
+
+    const waCard = document.getElementById('waContactCard');
+    const waNum = document.getElementById('waPhoneNumber');
+    if (waCard) {
+      waCard.href = `https://wa.me/${waClean}`;
+      waCard.setAttribute('aria-label', `Escribir por WhatsApp al ${phoneText}`);
     }
-    if (numEl) numEl.textContent = phoneText;
+    if (waNum) waNum.textContent = phoneText;
+
+    const igCard = document.getElementById('igContactCard');
+    const igText = document.getElementById('igHandleText');
+    if (igCard) {
+      igCard.href = igUrl;
+      igCard.setAttribute('aria-label', `Seguir en Instagram ${igHandle}`);
+    }
+    if (igText) igText.textContent = igHandle;
 
     document.getElementById('footerBrand').textContent = data.brand?.bartender || 'CARTA DE TRAGOS';
     document.getElementById('footerCurrency').textContent = data.brand?.currencyName || 'Lempiras (L.)';
@@ -353,6 +364,110 @@
     searchClear.hidden = true;
     updateTabGlider();
     renderCatalog();
+  });
+
+  /* Custom Styled Select List (Motivo) */
+  const topicSelect = document.getElementById('topicSelect');
+  const topicTrigger = document.getElementById('topicTrigger');
+  const topicMenu = document.getElementById('topicMenu');
+  const topicValueEl = document.getElementById('topicValue');
+  const topicOptions = topicMenu ? Array.from(topicMenu.querySelectorAll('.cs-option')) : [];
+
+  function setSelectOpen(open) {
+    if (!topicSelect || !topicMenu || !topicTrigger) return;
+    topicSelect.classList.toggle('open', open);
+    topicMenu.hidden = !open;
+    topicTrigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  function chooseOption(opt) {
+    if (!opt) return;
+    const val = opt.dataset.value;
+    topicSelect.dataset.value = val;
+    topicValueEl.textContent = val;
+    topicOptions.forEach((o) => {
+      const sel = o === opt;
+      o.classList.toggle('selected', sel);
+      o.setAttribute('aria-selected', sel ? 'true' : 'false');
+    });
+    setSelectOpen(false);
+    topicTrigger.focus();
+  }
+
+  if (topicTrigger && topicMenu) {
+    topicTrigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setSelectOpen(topicMenu.hidden);
+    });
+    topicOptions.forEach((opt) => {
+      opt.addEventListener('click', (e) => {
+        e.stopPropagation();
+        chooseOption(opt);
+      });
+    });
+    topicTrigger.addEventListener('keydown', (e) => {
+      const curIdx = topicOptions.findIndex((o) => o.classList.contains('selected'));
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (topicMenu.hidden) setSelectOpen(true);
+        else chooseOption(topicOptions[(curIdx + 1) % topicOptions.length]);
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (topicMenu.hidden) setSelectOpen(true);
+        else chooseOption(topicOptions[(curIdx - 1 + topicOptions.length) % topicOptions.length]);
+      } else if (e.key === 'Escape') {
+        setSelectOpen(false);
+      }
+    });
+    document.addEventListener('click', (e) => {
+      if (!topicSelect.contains(e.target)) setSelectOpen(false);
+    });
+  }
+
+  /* Contact Form Actions */
+  function composeContactMessage() {
+    const name = document.getElementById('cName').value.trim() || 'Cliente';
+    const topic = topicSelect?.dataset.value || 'Barra para evento';
+    const drinks = document.getElementById('cDrinks').value.trim();
+    const msg = document.getElementById('cMsg').value.trim();
+    const lines = [
+      `Hola, soy *${name}*.`,
+      `Motivo: *${topic}*`,
+    ];
+    if (drinks) lines.push(`Tragos de interés: ${drinks}`);
+    if (msg) lines.push(`Mensaje: ${msg}`);
+    return lines.join('\n');
+  }
+
+  let toastTimer = null;
+  function showToast(message) {
+    const t = document.getElementById('toast');
+    t.textContent = message;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  document.getElementById('contactForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const msgVal = document.getElementById('cMsg').value.trim();
+    if (!msgVal) {
+      showToast('Escribe tu mensaje antes de enviar.');
+      document.getElementById('cMsg').focus();
+      return;
+    }
+    const text = composeContactMessage();
+    const waClean = String(menuData.contact?.whatsapp || '50496109627').replace(/\D/g, '');
+    window.open(`https://wa.me/${waClean}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    showToast('Abriendo WhatsApp con tu mensaje...');
+  });
+
+  document.getElementById('copyMsgBtn').addEventListener('click', () => {
+    const text = composeContactMessage();
+    navigator.clipboard.writeText(text).then(
+      () => showToast('Mensaje copiado al portapapeles.'),
+      () => showToast('No se pudo copiar automáticamente.')
+    );
   });
 
   /* Boot */
