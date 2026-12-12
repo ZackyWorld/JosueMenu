@@ -289,44 +289,18 @@
     `).join('');
   }
 
-  /* Render Contact Details */
+  /* Render Direct WhatsApp Contact Card */
   function renderContact(data) {
     const c = data.contact || {};
-    const container = document.getElementById('contactCards');
-    const waClean = String(c.whatsapp || '').replace(/\D/g, '');
-    const waHref = waClean ? `https://wa.me/${waClean}` : '#contacto';
-    const igHandle = (c.instagram || '@josuebar').replace(/^@/, '');
-
-    container.innerHTML = `
-      <a class="info-tile" href="${waHref}" target="_blank" rel="noopener">
-        <span class="info-label">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-          WhatsApp
-        </span>
-        <span class="info-value">${esc(c.phoneDisplay || '+504 0000-0000')}</span>
-      </a>
-      <a class="info-tile" href="https://instagram.com/${encodeURIComponent(igHandle)}" target="_blank" rel="noopener">
-        <span class="info-label">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-          Instagram
-        </span>
-        <span class="info-value">${esc(c.instagram || '@josuebar')}</span>
-      </a>
-      <div class="info-tile">
-        <span class="info-label">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-          Horario
-        </span>
-        <span class="info-value">${esc(c.hours || 'Jueves a Domingo · 5:00 PM – 1:00 AM')}</span>
-      </div>
-      <div class="info-tile">
-        <span class="info-label">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          Ubicación / Servicio
-        </span>
-        <span class="info-value">${esc(c.location || 'Servicio de barra para eventos')}</span>
-      </div>
-    `;
+    const waClean = String(c.whatsapp || '50496109627').replace(/\D/g, '');
+    const phoneText = c.phoneDisplay || '+504 9610-9627';
+    const card = document.getElementById('waContactCard');
+    const numEl = document.getElementById('waPhoneNumber');
+    if (card) {
+      card.href = `https://wa.me/${waClean}`;
+      card.setAttribute('aria-label', `Escribir por WhatsApp al ${phoneText}`);
+    }
+    if (numEl) numEl.textContent = phoneText;
 
     document.getElementById('footerBrand').textContent = data.brand?.bartender || 'CARTA DE TRAGOS';
     document.getElementById('footerCurrency').textContent = data.brand?.currencyName || 'Lempiras (L.)';
@@ -379,54 +353,6 @@
     searchClear.hidden = true;
     updateTabGlider();
     renderCatalog();
-  });
-
-  function composeContactMessage() {
-    const name = document.getElementById('cName').value.trim() || 'Cliente';
-    const topic = document.getElementById('cTopic').value;
-    const drinks = document.getElementById('cDrinks').value.trim();
-    const msg = document.getElementById('cMsg').value.trim();
-    const lines = [
-      `Hola, soy *${name}*.`,
-      `Motivo: *${topic}*`,
-    ];
-    if (drinks) lines.push(`Tragos de interés: ${drinks}`);
-    if (msg) lines.push(`Mensaje: ${msg}`);
-    return lines.join('\n');
-  }
-
-  let toastTimer = null;
-  function showToast(message) {
-    const t = document.getElementById('toast');
-    t.textContent = message;
-    t.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
-  }
-
-  document.getElementById('contactForm').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const msgVal = document.getElementById('cMsg').value.trim();
-    if (!msgVal) {
-      showToast('Escribe tu mensaje antes de enviar.');
-      document.getElementById('cMsg').focus();
-      return;
-    }
-    const text = composeContactMessage();
-    const waClean = String(menuData.contact?.whatsapp || '').replace(/\D/g, '');
-    const url = waClean
-      ? `https://wa.me/${waClean}?text=${encodeURIComponent(text)}`
-      : `https://wa.me/?text=${encodeURIComponent(text)}`;
-    window.open(url, '_blank', 'noopener');
-    showToast('Abriendo WhatsApp con tu mensaje...');
-  });
-
-  document.getElementById('copyMsgBtn').addEventListener('click', () => {
-    const text = composeContactMessage();
-    navigator.clipboard.writeText(text).then(
-      () => showToast('Mensaje copiado al portapapeles.'),
-      () => showToast('No se pudo copiar automáticamente.')
-    );
   });
 
   /* Boot */
