@@ -59,10 +59,10 @@
 
     let targetX = 0, targetY = 0, curX = 0, curY = 0, raf = null;
     function tick() {
-      curX += (targetX - curX) * 0.1;
-      curY += (targetY - curY) * 0.1;
+      curX += (targetX - curX) * 0.055;
+      curY += (targetY - curY) * 0.055;
       grid.style.transform = `rotateY(${curX.toFixed(2)}deg) rotateX(${(-curY).toFixed(2)}deg)`;
-      if (Math.abs(targetX - curX) > 0.02 || Math.abs(targetY - curY) > 0.02) {
+      if (Math.abs(targetX - curX) > 0.015 || Math.abs(targetY - curY) > 0.015) {
         raf = requestAnimationFrame(tick);
       } else {
         raf = null;
@@ -72,8 +72,8 @@
       const rect = stage.getBoundingClientRect();
       const nx = (e.clientX - rect.left) / rect.width - 0.5;
       const ny = (e.clientY - rect.top) / rect.height - 0.5;
-      targetX = nx * 6;
-      targetY = ny * 5;
+      targetX = nx * 3.0;
+      targetY = ny * 2.4;
       if (!raf) raf = requestAnimationFrame(tick);
     });
     stage.addEventListener('pointerleave', () => {
@@ -91,8 +91,8 @@
       .map((id) => data.drinks.find((d) => d.id === id))
       .filter(Boolean);
 
-    grid.innerHTML = picks.map((d) => `
-      <button type="button" class="stage-tile" data-drink-id="${esc(d.id)}" aria-label="Ver detalles de ${esc(d.name)}">
+    grid.innerHTML = picks.map((d, idx) => `
+      <button type="button" class="stage-tile" style="--tile-delay: ${110 + idx * 75}ms" data-drink-id="${esc(d.id)}" aria-label="Ver foto completa de ${esc(d.name)}">
         <img src="${esc(d.image)}" alt="${esc(d.name)}" />
         <span class="stage-meta">
           <span class="stage-name">${esc(d.name)}</span>
@@ -324,9 +324,9 @@
   const lb = document.getElementById('drinkLightbox');
   function openLightbox(drinkId) {
     const d = menuData.drinks.find((x) => x.id === drinkId);
-    if (!d || !d.image) return;
+    if (!d || (!d.fullImage && !d.image)) return;
     const curr = menuData.brand?.currency ?? 'L.';
-    document.getElementById('lbImg').src = d.image;
+    document.getElementById('lbImg').src = d.fullImage || d.image;
     document.getElementById('lbImg').alt = d.name;
     document.getElementById('lbTitle').textContent = d.name;
     document.getElementById('lbPrice').innerHTML = formatPrice(curr, d.price);

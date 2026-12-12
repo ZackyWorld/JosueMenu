@@ -323,17 +323,16 @@ body {
 }
 .btn-full { width: 100%; }
 
-/* Interactive Floating Signature Cocktail Stage */
+/* Interactive Floating Signature Cocktail Stage (Clean Non-Overlapping 2x2 Grid) */
 .hero-stage {
   position: relative;
-  perspective: 900px;
+  perspective: 1100px;
 }
 .stage-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
   will-change: transform;
-  transition: transform 280ms var(--ease-out);
 }
 .stage-tile {
   position: relative;
@@ -342,27 +341,36 @@ body {
   aspect-ratio: 4 / 3.4;
   background: var(--surface-card);
   border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.58);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52);
   cursor: pointer;
-  transition: transform 240ms var(--ease-out), border-color 200ms var(--ease-out);
+  opacity: 0;
+  transform: translateY(10px) scale(0.985);
+  animation: tileSoftIn 680ms cubic-bezier(0.22, 1, 0.36, 1) var(--tile-delay, 120ms) forwards;
+  transition:
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 420ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-.stage-tile:nth-child(2) { transform: translateY(18px); }
-.stage-tile:nth-child(3) { transform: translateY(-12px); }
+@keyframes tileSoftIn {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
 .stage-tile:hover {
   border-color: rgba(255, 30, 60, 0.55);
-  transform: translateY(-4px);
+  transform: translateY(-3px) scale(1.01);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65), 0 0 24px rgba(255, 30, 60, 0.14);
 }
-.stage-tile:nth-child(2):hover { transform: translateY(14px); }
-.stage-tile:nth-child(3):hover { transform: translateY(-16px); }
-.stage-tile:active { transform: scale(0.985); }
+.stage-tile:active { transform: scale(0.988); }
 .stage-tile img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 340ms var(--ease-out);
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-.stage-tile:hover img { transform: scale(1.04); }
+.stage-tile:hover img { transform: scale(1.035); }
 .stage-tile::after {
   content: '';
   position: absolute;
@@ -1148,13 +1156,16 @@ body {
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 560px;
+  max-width: 640px;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
   border-radius: 16px;
   overflow: hidden;
   background: #14171f;
   border: 1px solid rgba(255, 30, 60, 0.42);
   box-shadow: 0 28px 80px rgba(0, 0, 0, 0.85);
-  animation: modalIn 220ms var(--ease-out);
+  animation: modalIn 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes modalIn {
@@ -1180,14 +1191,21 @@ body {
 .lightbox-close:hover { background: var(--neon-red); }
 .lightbox-close:active { transform: scale(0.94); }
 .lightbox-photo {
-  aspect-ratio: 4 / 3;
-  background: #090a0e;
+  background: radial-gradient(circle at center, #181b24 0%, #090a0e 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   overflow: hidden;
+  max-height: 66vh;
+  padding: 12px;
 }
 .lightbox-photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(66vh - 24px);
+  object-fit: contain;
+  border-radius: 10px;
   display: block;
 }
 .lightbox-body {

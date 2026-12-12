@@ -54,7 +54,8 @@
       "category": "especiales",
       "display": "photo",
       "ingredients": "Vodka, ron, tequila, ginebra, blue curaçao, limón, jarabe de azúcar y soda de limón",
-      "image": "assets/img/drinks/mother-fucker.jpg"
+      "image": "assets/img/drinks/mother-fucker.jpg",
+      "fullImage": "assets/img/full/mother-fucker.jpg"
     },
     {
       "id": "espresso-martini",
@@ -63,7 +64,8 @@
       "category": "especiales",
       "display": "photo",
       "ingredients": "Vodka, café, licor de café y triple sec",
-      "image": "assets/img/drinks/espresso-martini.jpg"
+      "image": "assets/img/drinks/espresso-martini.jpg",
+      "fullImage": "assets/img/full/espresso-martini.jpg"
     },
     {
       "id": "sex-on-the-beach",
@@ -72,7 +74,8 @@
       "category": "especiales",
       "display": "photo",
       "ingredients": "Vodka, licor de melocotón, jugo de naranja, jugo de arándano, naranja, cerezas y hielo",
-      "image": "assets/img/drinks/sex-on-the-beach.jpg"
+      "image": "assets/img/drinks/sex-on-the-beach.jpg",
+      "fullImage": "assets/img/full/sex-on-the-beach.jpg"
     },
     {
       "id": "tequila-sunrise",
@@ -81,7 +84,8 @@
       "category": "especiales",
       "display": "photo",
       "ingredients": "Tequila, jugo de naranja, granadina y hielo",
-      "image": "assets/img/drinks/tequila-sunrise.jpg"
+      "image": "assets/img/drinks/tequila-sunrise.jpg",
+      "fullImage": "assets/img/full/tequila-sunrise.jpg"
     },
     {
       "id": "moscow-mule",
@@ -90,7 +94,8 @@
       "category": "especiales",
       "display": "text",
       "ingredients": "Vodka, soda de jengibre (cerveza de jengibre), limón, lima y hielo",
-      "image": ""
+      "image": "",
+      "fullImage": ""
     },
     {
       "id": "kamikaze",
@@ -99,7 +104,8 @@
       "category": "especiales",
       "display": "text",
       "ingredients": "Vodka, triple sec, lima, limón, jarabe y hielo",
-      "image": ""
+      "image": "",
+      "fullImage": ""
     },
     {
       "id": "cosmopolitan",
@@ -108,7 +114,8 @@
       "category": "especiales",
       "display": "text",
       "ingredients": "Vodka, triple sec, jugo de arándano, jugo de limón y cáscara de limón",
-      "image": ""
+      "image": "",
+      "fullImage": ""
     },
     {
       "id": "martini-dulce",
@@ -117,7 +124,8 @@
       "category": "especiales",
       "display": "text",
       "ingredients": "Vodka, vermut rojo, cerezas, jarabe y hielo",
-      "image": ""
+      "image": "",
+      "fullImage": ""
     },
     {
       "id": "pina-colada",
@@ -126,7 +134,8 @@
       "category": "tropicales",
       "display": "photo",
       "ingredients": "Ron, jugo de piña, crema de coco, leche condensada, limón y hielo",
-      "image": "assets/img/drinks/pina-colada.jpg"
+      "image": "assets/img/drinks/pina-colada.jpg",
+      "fullImage": "assets/img/full/pina-colada.jpg"
     },
     {
       "id": "blue-hawai",
@@ -135,7 +144,8 @@
       "category": "tropicales",
       "display": "photo",
       "ingredients": "Ron, blue curaçao, crema de coco y jugo de piña",
-      "image": "assets/img/drinks/blue-hawai.jpg"
+      "image": "assets/img/drinks/blue-hawai.jpg",
+      "fullImage": "assets/img/full/blue-hawai.jpg"
     },
     {
       "id": "hurricane",
@@ -144,7 +154,8 @@
       "category": "tropicales",
       "display": "photo",
       "ingredients": "Ron blanco, ron añejo, granadina, jugo de naranja, jugo de piña y hielo",
-      "image": "assets/img/drinks/hurricane.jpg"
+      "image": "assets/img/drinks/hurricane.jpg",
+      "fullImage": "assets/img/full/hurricane.jpg"
     },
     {
       "id": "bahama-mama",
@@ -153,7 +164,8 @@
       "category": "tropicales",
       "display": "photo",
       "ingredients": "Ron añejo, licor de coco, jugo de limón, jugo de piña, granadina, naranja y hielo",
-      "image": "assets/img/drinks/bahama-mama.jpg"
+      "image": "assets/img/drinks/bahama-mama.jpg",
+      "fullImage": "assets/img/full/bahama-mama.jpg"
     },
     {
       "id": "daiquiri-frozen-fresa",
@@ -162,7 +174,8 @@
       "category": "tropicales",
       "display": "photo",
       "ingredients": "Ron blanco, jugo de limón fresco, azúcar, fresas y hielo",
-      "image": "assets/img/drinks/daiquiri-frozen-fresa.jpg"
+      "image": "assets/img/drinks/daiquiri-frozen-fresa.jpg",
+      "fullImage": "assets/img/full/daiquiri-frozen-fresa.jpg"
     },
     {
       "id": "blue-margarita-frozen",
@@ -171,7 +184,8 @@
       "category": "tropicales",
       "display": "photo",
       "ingredients": "Tequila, blue curaçao, limón, Tajín, sal y hielo",
-      "image": "assets/img/drinks/blue-margarita-frozen.jpg"
+      "image": "assets/img/drinks/blue-margarita-frozen.jpg",
+      "fullImage": "assets/img/full/blue-margarita-frozen.jpg"
     },
     {
       "id": "margarita-clasica",
@@ -180,7 +194,8 @@
       "category": "tequila",
       "display": "photo",
       "ingredients": "Tequila, triple sec, limón, Tajín, sal y hielo",
-      "image": "assets/img/drinks/margarita-clasica.jpg"
+      "image": "assets/img/drinks/margarita-clasica.jpg",
+      "fullImage": "assets/img/full/margarita-clasica.jpg"
     },
     {
       "id": "el-mexicano",
@@ -189,7 +204,8 @@
       "category": "tequila",
       "display": "photo",
       "ingredients": "Tequila, granadina, jugo de limón y jugo de piña",
-      "image": "assets/img/drinks/el-mexicano.jpg"
+      "image": "assets/img/drinks/el-mexicano.jpg",
+      "fullImage": "assets/img/full/el-mexicano.jpg"
     },
     {
       "id": "jarritos-paloma",
@@ -198,7 +214,8 @@
       "category": "tequila",
       "display": "photo",
       "ingredients": "Tequila, jugo de limón, jugo de naranja, refresco de toronja y Tajín",
-      "image": "assets/img/drinks/jarritos-paloma.jpg"
+      "image": "assets/img/drinks/jarritos-paloma.jpg",
+      "fullImage": "assets/img/full/jarritos-paloma.jpg"
     },
     {
       "id": "michelada",
@@ -207,7 +224,8 @@
       "category": "tequila",
       "display": "photo",
       "ingredients": "Clamato, jugo de limón, salsa inglesa, salsa picante y hielo",
-      "image": "assets/img/drinks/michelada.jpg"
+      "image": "assets/img/drinks/michelada.jpg",
+      "fullImage": "assets/img/full/michelada.jpg"
     },
     {
       "id": "martillazo",
@@ -216,7 +234,8 @@
       "category": "tequila",
       "display": "text",
       "ingredients": "Tequila blanco, soda de limón, limón y sal",
-      "image": ""
+      "image": "",
+      "fullImage": ""
     },
     {
       "id": "7-and-7",
@@ -225,7 +244,8 @@
       "category": "tequila",
       "display": "text",
       "ingredients": "Whisky, soda de limón, lima, limón y hielo",
-      "image": ""
+      "image": "",
+      "fullImage": ""
     },
     {
       "id": "mojito-clasico",
@@ -234,7 +254,8 @@
       "category": "ron",
       "display": "photo",
       "ingredients": "Ron, menta, jugo de limón, azúcar, soda y hielo",
-      "image": "assets/img/drinks/mojito-clasico.jpg"
+      "image": "assets/img/drinks/mojito-clasico.jpg",
+      "fullImage": "assets/img/full/mojito-clasico.jpg"
     },
     {
       "id": "cuba-libre",
@@ -243,7 +264,8 @@
       "category": "ron",
       "display": "photo",
       "ingredients": "Ron, Coca-Cola y hielo",
-      "image": "assets/img/drinks/cuba-libre.jpg"
+      "image": "assets/img/drinks/cuba-libre.jpg",
+      "fullImage": "assets/img/full/cuba-libre.jpg"
     },
     {
       "id": "daiquiri-clasico",
@@ -252,7 +274,8 @@
       "category": "ron",
       "display": "photo",
       "ingredients": "Ron, jugo de limón, azúcar y hielo",
-      "image": "assets/img/drinks/daiquiri-clasico.jpg"
+      "image": "assets/img/drinks/daiquiri-clasico.jpg",
+      "fullImage": "assets/img/full/daiquiri-clasico.jpg"
     },
     {
       "id": "bacardi-cocktail",
@@ -261,7 +284,8 @@
       "category": "ron",
       "display": "photo",
       "ingredients": "Ron, jugo de limón, granadina y hielo",
-      "image": "assets/img/drinks/bacardi-cocktail.jpg"
+      "image": "assets/img/drinks/bacardi-cocktail.jpg",
+      "fullImage": "assets/img/full/bacardi-cocktail.jpg"
     },
     {
       "id": "culto-a-la-vida",
@@ -270,7 +294,8 @@
       "category": "ron",
       "display": "text",
       "ingredients": "Ron blanco, azúcar, lima y jugo de arándanos",
-      "image": ""
+      "image": "",
+      "fullImage": ""
     },
     {
       "id": "caipirina",
@@ -279,7 +304,8 @@
       "category": "ron",
       "display": "text",
       "ingredients": "Cachaça o ron blanco, lima macerada y soda de limón",
-      "image": ""
+      "image": "",
+      "fullImage": ""
     },
     {
       "id": "perro-salado",
@@ -288,7 +314,8 @@
       "category": "barra",
       "display": "text",
       "ingredients": "Ginebra, jugo de toronja, sal y hielo",
-      "image": ""
+      "image": "",
+      "fullImage": ""
     },
     {
       "id": "john-collins",
@@ -297,7 +324,8 @@
       "category": "barra",
       "display": "text",
       "ingredients": "Ginebra, limón, lima, jarabe, soda, cerezas y hielo",
-      "image": ""
+      "image": "",
+      "fullImage": ""
     },
     {
       "id": "caipiroska",
@@ -306,7 +334,8 @@
       "category": "barra",
       "display": "text",
       "ingredients": "Vodka, lima macerada y gaseosa de lima",
-      "image": ""
+      "image": "",
+      "fullImage": ""
     }
   ]
 }

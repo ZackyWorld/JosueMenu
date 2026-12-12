@@ -350,7 +350,7 @@
   overflow: hidden;
   background: #0a0b0f;
 }
-.carta-card.compact .carta-card-photo { height: 186px; }
+.carta-card.compact .carta-card-photo { height: 168px; }
 .carta-card-photo img {
   width: 100%;
   height: 100%;
@@ -431,7 +431,7 @@
 .carta-deco-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; }
 .carta-deco-thumb {
   position: relative;
-  height: 198px;
+  height: 150px;
   border-radius: 10px;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.14);
@@ -466,6 +466,83 @@
   align-items: center;
   gap: 8px;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.75);
+}
+
+/* Page 2 Bottom WhatsApp QR Strip ("CONTÁCTANOS") */
+.carta-qr-band {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 12px 20px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(16, 20, 26, 0.94) 0%, rgba(13, 24, 20, 0.94) 100%);
+  border: 1px solid rgba(37, 211, 102, 0.44);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.50);
+  text-decoration: none;
+  color: #ffffff;
+}
+.carta-qr-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.carta-qr-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(37, 211, 102, 0.16);
+  border: 1px solid rgba(37, 211, 102, 0.45);
+  color: #25d366;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.carta-qr-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.carta-qr-title {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: 16px;
+  letter-spacing: 0.16em;
+  color: #4ade80;
+  text-transform: uppercase;
+}
+.carta-qr-person {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  color: #ffffff;
+}
+.carta-qr-person span {
+  font-weight: 600;
+  font-size: 12px;
+  color: #ffd166;
+  margin-left: 8px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.carta-qr-hint {
+  font-size: 11.2px;
+  color: #cbd5e1;
+}
+.carta-qr-box {
+  width: 92px;
+  height: 92px;
+  padding: 5px;
+  border-radius: 10px;
+  background: #ffffff;
+  flex-shrink: 0;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+}
+.carta-qr-box img {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 /* Footers */
