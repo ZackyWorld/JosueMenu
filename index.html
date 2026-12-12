@@ -6,16 +6,23 @@
   <title>Carta de Tragos — Coctelería de Barra</title>
   <meta name="description" content="Carta completa de coctelería de barra, tragos tropicales, frozen, margaritas y clásicos preparados al momento." />
   <meta name="theme-color" content="#0B0C10" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B0C10'/%3E%3Cpath d='M8 10h16l-8 10z' fill='%23FF1E3C'/%3E%3Cpath d='M16 20v6m-4 0h8' stroke='%23FFD166' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/home.css?v=6" />
+  <link rel="stylesheet" href="css/home.css?v=7" />
+  <script>
+    if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('motion-ready');
+    }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#carta">Saltar a la carta</a>
 
   <!-- Top Navigation -->
   <header class="site-nav" id="siteNav">
+    <span class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></span>
     <div class="nav-inner">
       <a class="brand-mark" href="#inicio" aria-label="Inicio Carta de Tragos">
         <span class="brand-glitch">TRAGOS</span>
@@ -106,7 +113,7 @@
       </svg>
       <div class="hero-inner">
         <div class="hero-copy">
-          <div class="hero-neon-badge enter-stagger" style="--delay: 0ms;">
+          <div class="hero-neon-badge enter-stagger" data-motion="pending">
             <svg class="hero-neon-svg" viewBox="0 0 320 170" fill="none" aria-hidden="true">
               <defs>
                 <filter id="heroNeonBloom" x="-25%" y="-25%" width="150%" height="150%">
@@ -116,11 +123,11 @@
                 </filter>
               </defs>
               <g filter="url(#heroNeonBloom)">
-                <path d="M14,72 L14,18 Q14,14 18,14 L302,14 Q306,14 306,18 L306,72" stroke="#FF1E3C" stroke-width="6.5" stroke-linecap="round"/>
-                <path d="M14,98 L14,152 Q14,156 18,156 L302,156 Q306,156 306,152 L306,98" stroke="#FF1E3C" stroke-width="6.5" stroke-linecap="round"/>
+                <path class="neon-draw-path" pathLength="100" d="M14,72 L14,18 Q14,14 18,14 L302,14 Q306,14 306,18 L306,72" stroke="#FF1E3C" stroke-width="6.5" stroke-linecap="round"/>
+                <path class="neon-draw-path" pathLength="100" d="M14,98 L14,152 Q14,156 18,156 L302,156 Q306,156 306,152 L306,98" stroke="#FF1E3C" stroke-width="6.5" stroke-linecap="round"/>
               </g>
-              <path d="M14,72 L14,18 Q14,14 18,14 L302,14 Q306,14 306,18 L306,72" stroke="#FFF4F6" stroke-width="2.6" stroke-linecap="round"/>
-              <path d="M14,98 L14,152 Q14,156 18,156 L302,156 Q306,156 306,152 L306,98" stroke="#FFF4F6" stroke-width="2.6" stroke-linecap="round"/>
+              <path class="neon-draw-path" pathLength="100" d="M14,72 L14,18 Q14,14 18,14 L302,14 Q306,14 306,18 L306,72" stroke="#FFF4F6" stroke-width="2.6" stroke-linecap="round"/>
+              <path class="neon-draw-path" pathLength="100" d="M14,98 L14,152 Q14,156 18,156 L302,156 Q306,156 306,152 L306,98" stroke="#FFF4F6" stroke-width="2.6" stroke-linecap="round"/>
             </svg>
             <h1 class="hero-title">
               <span>CARTA</span>
@@ -129,11 +136,11 @@
             </h1>
           </div>
 
-          <p class="hero-lead enter-stagger" id="heroLead" style="--delay: 90ms;">
+          <p class="hero-lead enter-stagger" id="heroLead" data-motion="pending">
             Coctelería preparada al momento: recetas tropicales, frozen, margaritas y clásicos de barra con ingredientes frescos.
           </p>
 
-          <div class="hero-actions enter-stagger" style="--delay: 160ms;">
+          <div class="hero-actions enter-stagger" data-motion="pending">
             <a href="#carta" class="btn btn-primary">
               <span>Ver los 29 tragos</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -148,7 +155,7 @@
         </div>
 
         <!-- Interactive Pointer-Reactive Cocktail Stage -->
-        <div class="hero-stage enter-stagger" id="heroStage" style="--delay: 120ms;" aria-label="Bebidas destacadas de la barra">
+        <div class="hero-stage" id="heroStage" aria-label="Bebidas destacadas de la barra">
           <div class="stage-grid" id="heroStageGrid"></div>
         </div>
       </div>
@@ -331,30 +338,44 @@
     </div>
   </footer>
 
-  <!-- Drink Lightbox Modal -->
-  <div class="lightbox" id="drinkLightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle" hidden>
+  <!-- Drink Lightbox Modal (Always Mounted for Interruptible Shared-Element FLIP Spring Morph) -->
+  <div class="lightbox" id="drinkLightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle" aria-hidden="true">
     <div class="lightbox-backdrop" id="lbBackdrop"></div>
-    <div class="lightbox-card">
+    <div class="lightbox-card" id="lbCard">
+      <div class="lb-drag-pill" aria-hidden="true"><span></span></div>
+      <span class="lb-counter" id="lbCounter" aria-live="off"></span>
       <button type="button" class="lightbox-close" id="lbClose" aria-label="Cerrar vista detallada">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
-      <div class="lightbox-photo">
-        <img id="lbImg" src="" alt="" />
+      <div class="lightbox-photo" id="lbPhotoStage">
+        <button type="button" class="lb-nav-btn lb-prev" id="lbPrev" aria-label="Bebida anterior">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <img id="lbImg" src="" alt="" draggable="false" />
+        <button type="button" class="lb-nav-btn lb-next" id="lbNext" aria-label="Siguiente bebida">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
       </div>
-      <div class="lightbox-body">
+      <div class="lightbox-body" id="lbBody">
         <div class="lightbox-head">
           <h3 id="lbTitle"></h3>
           <span class="price-pill" id="lbPrice"></span>
         </div>
-        <div class="lightbox-rule"></div>
+        <div class="lightbox-rule" id="lbRule"></div>
         <p id="lbIng"></p>
       </div>
     </div>
   </div>
 
+  <!-- Shared-Element Flying Photo Layer (GPU Transform + Un-crop Clip-Path) -->
+  <div class="lb-flyer" id="lbFlyer" aria-hidden="true">
+    <img id="lbFlyerImg" src="" alt="" />
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="data/menu-fallback.js?v=5"></script>
-  <script src="js/home.js?v=5"></script>
+  <script src="js/vendor/motion.min.js?v=7"></script>
+  <script src="data/menu-fallback.js?v=7"></script>
+  <script src="js/home.js?v=7"></script>
 </body>
 </html>
