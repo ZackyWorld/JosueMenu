@@ -246,7 +246,8 @@
     document.getElementById('currencySelect').value = b.currency ?? 'L.';
     document.getElementById('setBrand').value = b.bartender || '';
     document.getElementById('setWhatsapp').value = c.whatsapp || '';
-    document.getElementById('setPhone').value = c.phoneDisplay || '';
+    document.getElementById('setContactName').value = c.contactName || 'Josue Daniel Reyes Sarabia';
+    document.getElementById('setContactRole').value = c.contactRole || 'Bartender Profesional';
     document.getElementById('setIg').value = c.instagram || '';
     document.getElementById('setIgUrl').value = c.instagramUrl || '';
   }
@@ -258,7 +259,8 @@
     menuData.brand.currencyName = nameMap[curr] || 'MONEDA LOCAL';
     menuData.brand.bartender = document.getElementById('setBrand').value.trim();
     menuData.contact.whatsapp = document.getElementById('setWhatsapp').value.trim();
-    menuData.contact.phoneDisplay = document.getElementById('setPhone').value.trim();
+    menuData.contact.contactName = document.getElementById('setContactName').value.trim();
+    menuData.contact.contactRole = document.getElementById('setContactRole').value.trim();
     menuData.contact.instagram = document.getElementById('setIg').value.trim();
     menuData.contact.instagramUrl = document.getElementById('setIgUrl').value.trim();
   }
@@ -348,7 +350,7 @@
       renderDrinksEditor();
       markDirty();
     });
-    ['setBrand', 'setWhatsapp', 'setPhone', 'setIg', 'setIgUrl'].forEach((id) => {
+    ['setBrand', 'setWhatsapp', 'setContactName', 'setContactRole', 'setIg', 'setIgUrl'].forEach((id) => {
       document.getElementById(id).addEventListener('input', markDirty);
     });
 

@@ -293,17 +293,20 @@
   function renderContact(data) {
     const c = data.contact || {};
     const waClean = String(c.whatsapp || '50496109627').replace(/\D/g, '');
-    const phoneText = c.phoneDisplay || '+504 9610-9627';
+    const contactName = c.contactName || 'Josue Daniel Reyes Sarabia';
+    const contactRole = c.contactRole || 'Bartender Profesional';
     const igHandle = c.instagram || '@jreyessa';
     const igUrl = c.instagramUrl || 'https://www.instagram.com/jreyessa?dmpr=NDU5cjBnbGVvcnpx';
 
     const waCard = document.getElementById('waContactCard');
-    const waNum = document.getElementById('waPhoneNumber');
+    const waNameEl = document.getElementById('waContactName');
+    const waRoleEl = document.getElementById('waContactRole');
     if (waCard) {
       waCard.href = `https://wa.me/${waClean}`;
-      waCard.setAttribute('aria-label', `Escribir por WhatsApp al ${phoneText}`);
+      waCard.setAttribute('aria-label', `Escribir por WhatsApp a ${contactName}`);
     }
-    if (waNum) waNum.textContent = phoneText;
+    if (waNameEl) waNameEl.textContent = contactName;
+    if (waRoleEl) waRoleEl.textContent = contactRole;
 
     const igCard = document.getElementById('igContactCard');
     const igText = document.getElementById('igHandleText');
